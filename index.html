@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Petualangan Induksi Elektromagnetik - Fisika Kelas XII</title>
+  <?!= include('Styles'); ?>
+</head>
+<body>
+
+  <!-- NAVIGASI UTAMA -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="brand">⚡ Fisika XII • Induksi Elektromagnetik</div>
+      <div class="nav-links" id="navMenu">
+        <button class="nav-btn active" onclick="showSection('beranda', this)">Beranda</button>
+        <button class="nav-btn" onclick="showSection('tujuan', this)">Tujuan</button>
+        <button class="nav-btn" onclick="showSection('materi', this)">Materi</button>
+        <button class="nav-btn" onclick="showSection('simulasi', this)">Simulasi</button>
+        <button class="nav-btn" onclick="showSection('lab', this)">Lab Virtual</button>
+        <button class="nav-btn" onclick="showSection('tantangan', this)">Tantangan</button>
+        <button class="nav-btn" onclick="showSection('kuis', this)">Kuis (15 Soal)</button>
+        <button class="nav-btn" onclick="showSection('refleksi', this)">Refleksi</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- 1. HALAMAN BERANDA -->
+    <section id="beranda" class="section active">
+      <div class="hero-card">
+        <div class="badge-mapel">FISIKA SMA • KELAS XII • FASE F</div>
+        <h1>PETUALANGAN INDUKSI ELEKTROMAGNETIK</h1>
+        <p style="max-width: 680px; margin: 0 auto; opacity: 0.92;">
+          Eksplorasi bagaimana perubahan medan magnet melahirkan energi listrik yang menggerakkan peradaban modern—melalui simulasi interaktif, eksperimen virtual, dan tantangan berpikir kritis.
+        </p>
+        <div class="guru-box">
+          👩‍🏫 Guru Pengampu: <strong>Yosi Permata Sari, S.Si., Gr.</strong>
+        </div>
+
+        <div class="login-form">
+          <h3 style="margin-bottom: 10px; color: var(--primary);">Identitas Peserta Didik</h3>
+          <label><strong>Nama Lengkap:</strong></label>
+          <input type="text" id="inputNama" placeholder="Contoh: Budi Santoso" required>
+          
+          <label><strong>Kelas:</strong></label>
+          <input type="text" id="inputKelas" placeholder="Contoh: XII IPA 1 / XII-A" required>
+          
+          <button class="btn btn-accent" style="width: 100%;" onclick="mulaiBelajar()">
+            🚀 Mulai Belajar Sekarang
+          </button>
+          <p id="statusLogin" style="font-size: 0.85rem; margin-top: 8px; color: var(--secondary); font-weight: 600;"></p>
+        </div>
+
+        <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a id="linkDocsMateri" href="#" target="_blank" class="btn btn-outline" style="background: white;">
+            📄 Buka Modul Materi (Google Docs)
+          </a>
+          <button class="btn btn-primary" onclick="cetakLaporanGuru()">
+            📊 Cetak Rekap Laporan Guru (Docs)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN TUJUAN PEMBELAJARAN (DEEP LEARNING) -->
+    <section id="tujuan" class="section">
+      <div class="card">
+        <h2 class="card-title">🎯 Capaian & Tujuan Pembelajaran</h2>
+        <p><strong>Capaian Pembelajaran:</strong> Peserta didik mampu menganalisis fenomena induksi elektromagnetik serta penerapannya dalam kehidupan sehari-hari dan perkembangan teknologi modern.</p>
+        
+        <div class="grid-3" style="margin-top: 20px;">
+          <div class="card" style="background: #eff6ff; border-color: #bfdbfe;">
+            <h3 style="color: #1e40af;">🧘 Mindful Learning</h3>
+            <p style="font-size: 0.92rem; margin-top: 8px;">Mengamati secara sadar perubahan fluks magnetik, arah simpangan galvanometer, dan hubungan sebab-akibat gerak magnet terhadap arus listrik.</p>
+          </div>
+          <div class="card" style="background: #f0fdfa; border-color: #99f6e4;">
+            <h3 style="color: #0f766e;">🌍 Meaningful Learning</h3>
+            <p style="font-size: 0.92rem; margin-top: 8px;">Menghubungkan persamaan Hukum Faraday & Hukum Lenz dengan cara kerja generator pembangkit listrik, transformator, kompor induksi, hingga wireless charging.</p>
+          </div>
+          <div class="card" style="background: #fffbeb; border-color: #fde68a;">
+            <h3 style="color: #b45309;">🎮 Joyful Learning</h3>
+            <p style="font-size: 0.92rem; margin-top: 8px;">Belajar aktif melalui simulasi laboratorium virtual real-time, pemecahan masalah kontekstual, dan kuis interaktif berumpan balik langsung.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 16px; color: var(--primary);">Indikator Ketercapaian:</h3>
+        <ul style="margin-left: 20px; margin-top: 8px;">
+          <li>Menghitung besar fluks magnetik berdasarkan kuat medan magnet, luas bidang, dan sudut normal bidang.</li>
+          <li>Menganalisis timbulnya GGL induksi berdasarkan Hukum Faraday dan menentukan arah arus induksi dengan Hukum Lenz.</li>
+          <li>Menentukan GGL induksi akibat perubahan luas, perubahan orientasi sudut kumparan, dan kawat bergerak dalam medan magnet.</li>
+          <li>Menjelaskan prinsip kerja perangkat teknologi berbasis induksi elektromagnetik.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN MATERI INTERAKTIF (6 SUB-MATERI LENGKAP) -->
+    <section id="materi" class="section">
+      <div class="card">
+        <h2 class="card-title">📚 Eksplorasi Materi Induksi Elektromagnetik</h2>
+        <div class="sub-tabs">
+          <button class="tab-pill active" onclick="switchMateri(1, this)">1. Fluks Magnetik</button>
+          <button class="tab-pill" onclick="switchMateri(2, this)">2. Hukum Faraday</button>
+          <button class="tab-pill" onclick="switchMateri(3, this)">3. Hukum Lenz</button>
+          <button class="tab-pill" onclick="switchMateri(4, this)">4. Perubahan Luas & Sudut</button>
+          <button class="tab-pill" onclick="switchMateri(5, this)">5. Kawat Bergerak</button>
+          <button class="tab-pill" onclick="switchMateri(6, this)">6. Penerapan Teknologi</button>
+        </div>
+
+        <!-- MATERI 1: FLUKS MAGNETIK -->
+        <div id="mat-1" class="materi-pane">
+          <h3>1. Fluks Magnetik (&Phi;)</h3>
+          <p><strong>Pengertian:</strong> Fluks magnetik adalah ukuran jumlah garis-garis gaya medan magnet yang menembus secara tegak lurus suatu permukaan bidang kumparan.</p>
+          <div class="formula-box">
+            &Phi; = B &middot; A &middot; cos(&theta;)
+          </div>
+          <p><strong>Keterangan & Faktor yang Memengaruhi:</strong></p>
+          <ul style="margin-left: 20px; margin-bottom: 12px;">
+            <li><strong>&Phi;</strong> = Fluks magnetik (Weber atau Wb)</li>
+            <li><strong>B</strong> = Induksi/kuat medan magnet (Tesla atau T)</li>
+            <li><strong>A</strong> = Luas penampang bidang kumparan (m&sup2;)</li>
+            <li><strong>&theta;</strong> = Sudut antara arah medan magnet (B) dengan <strong>garis normal bidang (N)</strong>.</li>
+          </ul>
+
+          <div class="card" style="background: #f8fafc;">
+            <h4>🎛️ Mini-Simulasi Interaktif Fluks Magnetik</h4>
+            <p style="font-size: 0.9rem;">Geser kuat medan magnet (B) dan sudut (&theta;) untuk melihat perubahan garis medan yang menembus bidang:</p>
+            <div class="grid-2" style="align-items: center; margin-top: 10px;">
+              <div>
+                <canvas id="canvasFluks" width="380" height="220"></canvas>
+              </div>
+              <div>
+                <label>Kuat Medan Magnet (B): <strong id="lblBFluks">0.5</strong> T</label>
+                <input type="range" id="rngBFluks" min="0.1" max="2.0" step="0.1" value="0.5" oninput="updateMiniFluks()">
+                
+                <label>Luas Bidang (A): <strong id="lblAFluks">0.20</strong> m&sup2;</label>
+                <input type="range" id="rngAFluks" min="0.05" max="0.50" step="0.05" value="0.20" oninput="updateMiniFluks()">
+
+                <label>Sudut terhadap Garis Normal (&theta;): <strong id="lblThetaFluks">0</strong>&deg;</label>
+                <input type="range" id="rngThetaFluks" min="0" max="90" step="5" value="0" oninput="updateMiniFluks()">
+
+                <div class="meter-box" style="margin-top: 10px;">
+                  <div>Besar Fluks Magnetik (&Phi;)</div>
+                  <div class="meter-val" id="outFluksVal">0.100 Wb</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MATERI 2: HUKUM FARADAY -->
+        <div id="mat-2" class="materi-pane" style="display:none;">
+          <h3>2. Hukum Faraday tentang Induksi Elektromagnetik</h3>
+          <p><strong>Pengertian:</strong> Induksi elektromagnetik adalah peristiwa timbulnya Gaya Gerak Listrik (GGL) induksi dan arus listrik pada suatu penghantar akibat adanya <strong>perubahan fluks magnetik</strong> yang dilingkupinya.</p>
+          <p><strong>Bunyi Hukum Faraday:</strong> <em>"Besarnya GGL induksi yang timbul dalam suatu rangkaian tertutup berbanding lurus dengan laju perubahan fluks magnetik terhadap waktu."</em></p>
+          <div class="formula-box">
+            &varepsilon; = -N (&Delta;&Phi; / &Delta;t) = -N (d&Phi; / dt)
+          </div>
+          <p><strong>Faktor yang Memengaruhi Besar GGL Induksi:</strong></p>
+          <ul style="margin-left: 20px; margin-bottom: 12px;">
+            <li><strong>Jumlah lilitan kumparan (N):</strong> Semakin banyak lilitan, semakin besar GGL induksi.</li>
+            <li><strong>Laju perubahan fluks (&Delta;&Phi;/&Delta;t):</strong> Semakin cepat magnet digerakkan atau medan magnet diubah (&Delta;t kecil), semakin besar GGL yang dihasilkan.</li>
+            <li><strong>Kekuatan magnet (B):</strong> Magnet yang lebih kuat menghasilkan perubahan fluks lebih besar.</li>
+          </ul>
+          <p><strong>Contoh Fenomena Sehari-hari:</strong> Saat magnet batang dimasukkan ke dalam kumparan yang terhubung ke galvanometer, jarum galvanometer menyimpang. Saat magnet diam di dalam kumparan, jarum kembali ke nol karena &Delta;&Phi; = 0.</p>
+          <button class="btn btn-primary" style="margin-top: 10px;" onclick="showSection('simulasi', document.querySelectorAll('.nav-btn')[3])">
+            ▶️ Coba Langsung di Simulasi Hukum Faraday
+          </button>
+        </div>
+
+        <!-- MATERI 3: HUKUM LENZ -->
+        <div id="mat-3" class="materi-pane" style="display:none;">
+          <h3>3. Hukum Lenz & Arah Arus Induksi</h3>
+          <p><strong>Pengertian:</strong> Hukum Lenz menjelaskan makna tanda negatif (-) pada persamaan Hukum Faraday, yaitu menentukan arah arus induksi.</p>
+          <div class="formula-box">
+            "Arah arus induksi sedemikian rupa sehingga menimbulkan medan magnet induksi yang menentang penyebab perubahannya (perubahan fluks magnetik)."
+          </div>
+          <div class="grid-2" style="margin-top: 12px;">
+            <div class="card" style="background: #fef2f2;">
+              <h4>➡️ Saat Kutub Utara (U) Mendekati Kumparan</h4>
+              <p style="font-size: 0.9rem;">Fluks magnet ke arah kumparan <strong>bertambah</strong>. Kumparan melawan dengan membentuk <strong>Kutub Utara</strong> di ujung yang menghadap magnet (tolak-menolak). Dengan kaidah tangan kanan, arus induksi mengalir berlawanan arah jarum jam dilihat dari sisi magnet.</p>
+            </div>
+            <div class="card" style="background: #eff6ff;">
+              <h4>⬅️ Saat Kutub Utara (U) Menjauhi Kumparan</h4>
+              <p style="font-size: 0.9rem;">Fluks magnet ke arah kumparan <strong>berkurang</strong>. Kumparan mempertahankan fluks dengan membentuk <strong>Kutub Selatan</strong> di ujung yang menghadap magnet (tarik-menarik). Arah arus induksi berbalik arah.</p>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="showSection('simulasi', document.querySelectorAll('.nav-btn')[3])">
+            🧲 Amati Arah Arus pada Simulasi Magnet & Kumparan
+          </button>
+        </div>
+
+        <!-- MATERI 4: GGL PERUBAHAN LUAS & ORIENTASI -->
+        <div id="mat-4" class="materi-pane" style="display:none;">
+          <h3>4. GGL Induksi Karena Perubahan Luas, Orientasi Sudut, & Medan Magnet</h3>
+          <p>Karena &Phi; = B &middot; A &middot; cos(&theta;), maka perubahan fluks (&Delta;&Phi;) dapat terjadi melalui tiga cara:</p>
+          <div class="formula-box">
+            1. Perubahan Medan Magnet: &varepsilon; = -N &middot; A &middot; cos(&theta;) &middot; (&Delta;B / &Delta;t)<br>
+            2. Perubahan Luas Bidang: &varepsilon; = -N &middot; B &middot; cos(&theta;) &middot; (&Delta;A / &Delta;t)<br>
+            3. Perubahan Sudut (Generator AC): &varepsilon; = N &middot; B &middot; A &middot; &omega; &middot; sin(&omega;t)
+          </div>
+          <div class="card" style="background: #f8fafc;">
+            <h4>📝 Contoh Perhitungan Sederhana:</h4>
+            <p>Sebuah kumparan memiliki 200 lilitan dengan luas penampang 0,04 m&sup2; berada tegak lurus medan magnet (&theta; = 0&deg;). Jika medan magnet berubah dari 0,2 T menjadi 0,6 T dalam waktu 0,1 detik, berapa GGL induksinya?</p>
+            <p style="margin-top: 8px; color: var(--primary);"><strong>Penyelesaian:</strong><br>
+            &varepsilon; = -N &middot; A &middot; cos(0&deg;) &middot; (B<sub>2</sub> - B<sub>1</sub>) / &Delta;t<br>
+            &varepsilon; = -200 &middot; 0,04 &middot; 1 &middot; (0,6 - 0,2) / 0,1 = -8 &middot; 4 = <strong>-32 Volt</strong> (Besar GGL = 32 V).</p>
+          </div>
+        </div>
+
+        <!-- MATERI 5: GGL KAWAT BERGERAK -->
+        <div id="mat-5" class="materi-pane" style="display:none;">
+          <h3>5. GGL Induksi pada Kawat Penghantar yang Bergerak</h3>
+          <p><strong>Konsep:</strong> Ketika sebatang kawat penghantar dengan panjang <em>l</em> digerakkan dengan kecepatan <em>v</em> memotong tegak lurus garis-garis medan magnet homogen <em>B</em>, elektron bebas dalam kawat mengalami Gaya Lorentz sehingga terkumpul di salah satu ujung kawat dan menimbulkan beda potensial (GGL induksi gerak).</p>
+          <div class="formula-box">
+            &varepsilon; = B &middot; l &middot; v &middot; sin(&theta;)
+          </div>
+          <p>Jika kawat bergerak tegak lurus medan magnet (&theta; = 90&deg;, sin 90&deg; = 1), maka <strong>&varepsilon; = B &middot; l &middot; v</strong>, dan kuat arus induksi pada rangkaian tertutup berhambatan R adalah <strong>I = &varepsilon; / R</strong>.</p>
+          <div class="card" style="background: #f8fafc;">
+            <h4>📝 Contoh Soal & Pembahasan:</h4>
+            <p>Kawat PQ sepanjang 40 cm digerakkan ke kanan dengan kecepatan 5 m/s memotong tegak lurus medan magnet 0,5 T. Jika hambatan rangkaian 2 &Omega;, hitung GGL induksi dan kuat arus induksinya!</p>
+            <p style="margin-top: 8px; color: var(--primary);"><strong>Pembahasan:</strong><br>
+            Diketahui: l = 0,4 m; v = 5 m/s; B = 0,5 T; R = 2 &Omega;.<br>
+            &varepsilon; = B &middot; l &middot; v = 0,5 &times; 0,4 &times; 5 = <strong>1,0 Volt</strong>.<br>
+            I = &varepsilon; / R = 1,0 / 2 = <strong>0,5 Ampere</strong>.</p>
+          </div>
+        </div>
+
+        <!-- MATERI 6: PENERAPAN TEKNOLOGI -->
+        <div id="mat-6" class="materi-pane" style="display:none;">
+          <h3>6. Penerapan Induksi Elektromagnetik dalam Teknologi</h3>
+          <div class="grid-3" style="margin-top: 12px;">
+            <div class="card">
+              <h4>⚡ Generator Listrik (AC & DC)</h4>
+              <p style="font-size: 0.9rem;">Mengubah energi mekanik (putaran turbin) menjadi energi listrik melalui pemutaran kumparan di dalam medan magnet sehingga terjadi perubahan sudut (&theta; = &omega;t).</p>
+            </div>
+            <div class="card">
+              <h4>🔌 Transformator (Trafo)</h4>
+              <p style="font-size: 0.9rem;">Menaikkan (Step-Up) atau menurunkan (Step-Down) tegangan listrik AC menggunakan prinsip induksi timbal balik antara kumparan primer dan sekunder pada inti besi lunak.</p>
+            </div>
+            <div class="card">
+              <h4>🍳 Kompor Induksi</h4>
+              <p style="font-size: 0.9rem;">Arus AC frekuensi tinggi pada kumparan di bawah permukaan kompor menghasilkan medan magnet bolak-balik yang memicu <strong>arus eddy (arus pusar)</strong> pada dasar panci feromagnetik sehingga panci langsung panas.</p>
+            </div>
+            <div class="card">
+              <h4>🚲 Dinamo Sepeda</h4>
+              <p style="font-size: 0.9rem;">Roda sepeda memutar kepala dinamo yang terhubung ke magnet silinder di dekat kumparan tetap, menghasilkan listrik untuk menyalakan lampu sepeda.</p>
+            </div>
+            <div class="card">
+              <h4>📱 Wireless Charging</h4>
+              <p style="font-size: 0.9rem;">Kumparan pemancar (transmitter) pada pad charger memancarkan medan magnet bolak-balik yang ditangkap kumparan penerima (receiver) di dalam smartphone untuk mengisi baterai tanpa kabel.</p>
+            </div>
+            <div class="card">
+              <h4>🏭 Sistem Pembangkit Listrik</h4>
+              <p style="font-size: 0.9rem;">PLTA, PLTU, PLTB, maupun PLTP semuanya menggunakan energi fluida/uap untuk memutar turbin raksasa yang terhubung dengan rotor generator.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HALAMAN SIMULASI INTERAKTIF (3 SIMULASI UTAMA) -->
+    <section id="simulasi" class="section">
+      <div class="card">
+        <h2 class="card-title">🔬 Laboratorium Simulasi Interaktif</h2>
+        <div class="sub-tabs">
+          <button class="tab-pill active" onclick="switchSim(1, this)">Simulasi 1: Magnet & Kumparan</button>
+          <button class="tab-pill" onclick="switchSim(2, this)">Simulasi 2: Hukum Faraday</button>
+          <button class="tab-pill" onclick="switchSim(3, this)">Simulasi 3: Kawat Bergerak</button>
+        </div>
+
+        <!-- SIMULASI 1: MAGNET & KUMPARAN -->
+        <div id="sim-1" class="sim-pane">
+          <p style="margin-bottom: 10px;"><strong>Petunjuk:</strong> Geser slider posisi magnet secara manual (cepat atau lambat) atau tekan tombol <em>Gerak Otomatis</em>. Amati jarum galvanometer, lampu indikator, dan arah panah arus induksi!</p>
+          <div class="sim-canvas-wrap">
+            <canvas id="canvasSim1" width="760" height="300"></canvas>
+          </div>
+          <div class="meter-grid">
+            <div class="meter-box"><div>Fluks (&Phi;)</div><div class="meter-val" id="s1Fluks">0.00 Wb</div></div>
+            <div class="meter-box"><div>GGL Induksi (&varepsilon;)</div><div class="meter-val" id="s1GGL">0.00 V</div></div>
+            <div class="meter-box"><div>Arah Arus Induksi</div><div class="meter-val" id="s1Arah" style="font-size:1rem;">Diam (0 A)</div></div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label><strong>Geser Posisi Magnet (Manual):</strong></label>
+              <input type="range" id="s1Pos" min="60" max="420" value="120" oninput="manualMagnetMove(this.value)">
+            </div>
+            <div>
+              <label><strong>Kecepatan Gerak Otomatis:</strong> <span id="s1SpeedLbl">3</span>x</label>
+              <input type="range" id="s1Speed" min="1" max="8" value="3" oninput="document.getElementById('s1SpeedLbl').innerText=this.value">
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-primary" onclick="toggleAutoMagnet()">⏯️ Gerak Otomatis Bolak-Balik</button>
+            <button class="btn btn-outline" onclick="flipMagnetPole()">🔄 Balik Kutub Magnet (U/S)</button>
+          </div>
+        </div>
+
+        <!-- SIMULASI 2: HUKUM FARADAY -->
+        <div id="sim-2" class="sim-pane" style="display:none;">
+          <p style="margin-bottom: 10px;"><strong>Petunjuk:</strong> Atur jumlah lilitan (N), perubahan kuat medan magnet (&Delta;B), dan selang waktu (&Delta;t) untuk melihat perhitungan GGL induksi secara real-time.</p>
+          <div class="sim-canvas-wrap">
+            <canvas id="canvasSim2" width="760" height="240"></canvas>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label>Jumlah Lilitan (N): <strong id="s2NLbl">100</strong> lilitan</label>
+              <input type="range" id="s2N" min="50" max="1000" step="50" value="100" oninput="calcSim2()">
+            </div>
+            <div>
+              <label>Perubahan Medan (&Delta;B): <strong id="s2BLbl">0.5</strong> T</label>
+              <input type="range" id="s2B" min="0.1" max="2.0" step="0.1" value="0.5" oninput="calcSim2()">
+            </div>
+            <div>
+              <label>Selang Waktu (&Delta;t): <strong id="s2TLbl">0.2</strong> detik</label>
+              <input type="range" id="s2T" min="0.05" max="1.0" step="0.05" value="0.2" oninput="calcSim2()">
+            </div>
+          </div>
+          <div class="meter-grid">
+            <div class="meter-box"><div>Luas Kumparan Tetap (A)</div><div class="meter-val">0.05 m&sup2;</div></div>
+            <div class="meter-box"><div>Laju Fluks (&Delta;&Phi;/&Delta;t)</div><div class="meter-val" id="s2Rate">0.125 Wb/s</div></div>
+            <div class="meter-box" style="background: #eff6ff; border-color: #3b82f6;"><div>Besar GGL Induksi (|&varepsilon;|)</div><div class="meter-val" id="s2GGL">12.50 V</div></div>
+          </div>
+        </div>
+
+        <!-- SIMULASI 3: KAWAT BERGERAK -->
+        <div id="sim-3" class="sim-pane" style="display:none;">
+          <p style="margin-bottom: 10px;"><strong>Petunjuk:</strong> Atur panjang kawat (l), kecepatan gerak kawat (v), dan kuat medan magnet (B) yang masuk bidang (tanda &times;). Amati pergerakan batang kawat dan nyala lampu!</p>
+          <div class="sim-canvas-wrap">
+            <canvas id="canvasSim3" width="760" height="260"></canvas>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label>Panjang Kawat (l): <strong id="s3LLbl">0.5</strong> m</label>
+              <input type="range" id="s3L" min="0.2" max="1.5" step="0.1" value="0.5" oninput="calcSim3()">
+            </div>
+            <div>
+              <label>Kecepatan Kawat (v): <strong id="s3VLbl">4</strong> m/s</label>
+              <input type="range" id="s3V" min="0" max="15" step="1" value="4" oninput="calcSim3()">
+            </div>
+            <div>
+              <label>Kuat Medan Magnet (B): <strong id="s3BLbl">0.8</strong> T</label>
+              <input type="range" id="s3B" min="0.2" max="2.0" step="0.2" value="0.8" oninput="calcSim3()">
+            </div>
+          </div>
+          <div class="meter-grid">
+            <div class="meter-box"><div>GGL Induksi (&varepsilon; = B&middot;l&middot;v)</div><div class="meter-val" id="s3GGL">1.60 V</div></div>
+            <div class="meter-box"><div>Kuat Arus (R = 2 &Omega;)</div><div class="meter-val" id="s3Arus">0.80 A</div></div>
+            <div class="meter-box"><div>Arah Arus pada Kawat</div><div class="meter-val" id="s3Arah" style="font-size: 1rem;">Ke Atas (Q &rarr; P)</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HALAMAN LABORATORIUM VIRTUAL -->
+    <section id="lab" class="section">
+      <div class="card">
+        <h2 class="card-title">🧪 Lembar Kerja Laboratorium Virtual</h2>
+        <p><strong>Tujuan Percobaan:</strong> Menyelidiki pengaruh jumlah lilitan (N) dan selang waktu perubahan medan magnet (&Delta;t) terhadap besar GGL induksi menggunakan <em>Simulasi 2 (Hukum Faraday)</em>.</p>
+        
+        <div class="card" style="background: #f8fafc; margin-top: 12px;">
+          <h4>📋 Langkah Eksperimen:</h4>
+          <ol style="margin-left: 20px; margin-top: 6px;">
+            <li>Buka menu <strong>Simulasi &rarr; Simulasi 2: Hukum Faraday</strong>.</li>
+            <li>Tetapkan &Delta;B = 0,5 T dan &Delta;t = 0,2 s. Ubah jumlah lilitan (N) menjadi 100, 300, dan 500 lilitan, lalu catat hasilnya pada tabel di bawah.</li>
+            <li>Tetapkan N = 200 lilitan dan &Delta;B = 0,5 T. Ubah &Delta;t menjadi 0,5 s dan 0,1 s, lalu catat perubahan GGL-nya.</li>
+          </ol>
+        </div>
+
+        <h4>📊 Tabel Data Hasil Pengamatan:</h4>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Percobaan</th>
+                <th>Jumlah Lilitan (N)</th>
+                <th>&Delta;B (Tesla)</th>
+                <th>&Delta;t (Detik)</th>
+                <th>Hasil GGL Induksi (&varepsilon;)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>100 lilitan</td>
+                <td>0,5 T</td>
+                <td>0,2 s</td>
+                <td><input type="text" id="labRow1" placeholder="Contoh: 12.50 V" style="margin:0;"></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>300 lilitan</td>
+                <td>0,5 T</td>
+                <td>0,2 s</td>
+                <td><input type="text" id="labRow2" placeholder="Isi hasil pengamatan..." style="margin:0;"></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>500 lilitan</td>
+                <td>0,5 T</td>
+                <td>0,2 s</td>
+                <td><input type="text" id="labRow3" placeholder="Isi hasil pengamatan..." style="margin:0;"></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>200 lilitan</td>
+                <td>0,5 T</td>
+                <td>0,1 s</td>
+                <td><input type="text" id="labRow4" placeholder="Isi hasil pengamatan..." style="margin:0;"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <label><strong>Pertanyaan Analisis:</strong> Berdasarkan data tabel di atas, bagaimana hubungan jumlah lilitan (N) dan kecepatan perubahan medan magnet (&Delta;t) terhadap besar GGL induksi?</label>
+        <textarea id="labAnalisis" rows="3" placeholder="Tuliskan kesimpulan analisis percobaan Anda di sini..."></textarea>
+        
+        <button class="btn btn-success" onclick="simpanDraftLab()">💾 Simpan Hasil Pengamatan Lab</button>
+      </div>
+    </section>
+
+    <!-- 6. HALAMAN TANTANGAN BERPIKIR KRITIS -->
+    <section id="tantangan" class="section">
+      <div class="card">
+        <h2 class="card-title">🧠 Tantangan Berpikir Kritis (5 Kasus Kontekstual)</h2>
+        <p style="margin-bottom: 16px;">Analisislah fenomena fisika berikut dengan konsep induksi elektromagnetik, kemudian klik tombol <em>Cek Petunjuk Konsep</em> untuk membandingkan jawabanmu!</p>
+
+        <div id="listTantangan">
+          <div class="card" style="background: #f8fafc;">
+            <h4>Tantangan 1: Generator Pembangkit Listrik</h4>
+            <p>Bagaimana putaran turbin air di PLTA dapat menghasilkan energi listrik bolak-balik (AC) pada kumparan generator?</p>
+            <textarea id="tan1" rows="2" placeholder="Tuliskan analisis fisikamu..."></textarea>
+            <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" onclick="toggleHint('hint1')">💡 Lihat Konsep Kunci</button>
+            <p id="hint1" style="display:none; margin-top:8px; color: var(--primary); font-size: 0.9rem;"><strong>Konsep Kunci:</strong> Putaran turbin memutar kumparan di dalam medan magnet tetap, sehingga sudut (&theta; = &omega;t) antara medan magnet dan garis normal bidang terus berubah secara periodik, menciptakan perubahan fluks magnetik (&Delta;&Phi;/&Delta;t) yang melahirkan GGL induksi.</p>
+          </div>
+
+          <div class="card" style="background: #f8fafc;">
+            <h4>Tantangan 2: Magnet Diam di Dalam Kumparan</h4>
+            <p>Sebuah magnet neodymium yang sangat kuat diletakkan diam tepat di tengah kumparan tembaga. Mengapa tidak ada arus listrik sedikit pun yang mengalir?</p>
+            <textarea id="tan2" rows="2" placeholder="Tuliskan analisis fisikamu..."></textarea>
+            <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" onclick="toggleHint('hint2')">💡 Lihat Konsep Kunci</button>
+            <p id="hint2" style="display:none; margin-top:8px; color: var(--primary); font-size: 0.9rem;"><strong>Konsep Kunci:</strong> GGL induksi hanya muncul jika ada <em>perubahan</em> fluks magnetik (&Delta;&Phi; &ne; 0). Meskipun medan magnetnya besar, karena magnet diam maka nilai fluksnya konstan (&Delta;&Phi; = 0), sehingga &varepsilon; = 0.</p>
+          </div>
+
+          <div class="card" style="background: #f8fafc;">
+            <h4>Tantangan 3: Kecepatan Gerak Magnet</h4>
+            <p>Mengapa semakin cepat magnet batang didorong masuk ke dalam kumparan, nyala lampu indikator menjadi jauh lebih terang?</p>
+            <textarea id="tan3" rows="2" placeholder="Tuliskan analisis fisikamu..."></textarea>
+            <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" onclick="toggleHint('hint3')">💡 Lihat Konsep Kunci</button>
+            <p id="hint3" style="display:none; margin-top:8px; color: var(--primary); font-size: 0.9rem;"><strong>Konsep Kunci:</strong> Sesuai Hukum Faraday (&varepsilon; = -N &Delta;&Phi;/&Delta;t), gerakan yang lebih cepat memperkecil selang waktu (&Delta;t), sehingga laju perubahan fluks (&Delta;&Phi;/&Delta;t) meningkat tajam dan GGL induksi menjadi lebih besar.</p>
+          </div>
+
+          <div class="card" style="background: #f8fafc;">
+            <h4>Tantangan 4: Prinsip Kerja Kompor Induksi</h4>
+            <p>Permukaan kaca kompor induksi tetap terasa dingin saat dinyalakan, namun panci besi di atasnya bisa mendidihkan air dengan cepat. Jelaskan mekanisme fisikanya!</p>
+            <textarea id="tan4" rows="2" placeholder="Tuliskan analisis fisikamu..."></textarea>
+            <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" onclick="toggleHint('hint4')">💡 Lihat Konsep Kunci</button>
+            <p id="hint4" style="display:none; margin-top:8px; color: var(--primary); font-size: 0.9rem;"><strong>Konsep Kunci:</strong> Kumparan di bawah kaca dialiri arus AC frekuensi tinggi sehingga menghasilkan medan magnet yang berubah cepat. Medan ini menembus dasar panci logam dan memicu arus induksi berputar (<em>eddy current</em>). Hambatan listrik pada logam panci mengubah energi arus eddy menjadi panas (efek Joule).</p>
+          </div>
+
+          <div class="card" style="background: #f8fafc;">
+            <h4>Tantangan 5: Transformator & Arus Searah (DC)</h4>
+            <p>Mengapa transformator tidak dapat bekerja untuk menaikkan tegangan baterai (arus DC konstan), melainkan hanya bekerja pada arus bolak-balik (AC)?</p>
+            <textarea id="tan5" rows="2" placeholder="Tuliskan analisis fisikamu..."></textarea>
+            <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" onclick="toggleHint('hint5')">💡 Lihat Konsep Kunci</button>
+            <p id="hint5" style="display:none; margin-top:8px; color: var(--primary); font-size: 0.9rem;"><strong>Konsep Kunci:</strong> Arus DC menghasilkan medan magnet yang konstan pada inti besi trafo sehingga tidak terjadi perubahan fluks magnetik pada kumparan sekunder (&Delta;&Phi; = 0). Trafo membutuhkan arus AC yang arah dan besarnya selalu berubah agar fluks magnetik terus berubah.</p>
+          </div>
+        </div>
+
+        <button class="btn btn-success" onclick="simpanDraftTantangan()">💾 Simpan Jawaban Tantangan</button>
+      </div>
+    </section>
+
+    <!-- 7. HALAMAN KUIS INTERAKTIF (15 SOAL ACAK) -->
+    <section id="kuis" class="section">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <h2 class="card-title" style="margin:0; border:none;">📝 Kuis Evaluasi Induksi Elektromagnetik</h2>
+          <div style="background: #eff6ff; padding: 6px 14px; border-radius: 99px; font-weight: 700; color: var(--primary);">
+            ⏱️ Waktu: <span id="quizTimer">00:00</span> | Soal <span id="qIndex">1</span>/15
+          </div>
+        </div>
+
+        <div id="quizStartPane" style="text-align: center; padding: 24px;">
+          <p style="margin-bottom: 16px;">Kuis terdiri dari <strong>15 soal pilihan ganda (A–E)</strong> mencakup konsep, perhitungan, dan analisis fenomena. Urutan soal dan pilihan jawaban akan diacak secara otomatis.</p>
+          <button class="btn btn-primary" onclick="startQuiz()">▶️ Mulai Kerjakan Kuis</button>
+        </div>
+
+        <div id="quizBody" style="display: none;">
+          <div class="card" style="background: #f8fafc;">
+            <p id="questionText" style="font-size: 1.08rem; font-weight: 600; margin-bottom: 16px;"></p>
+            <div id="optionsContainer"></div>
+            <div id="quizFeedback" class="feedback-box"></div>
+          </div>
+          <div style="display: flex; justify-content: flex-end;">
+            <button id="btnNextQ" class="btn btn-primary" style="display:none;" onclick="nextQuestion()">Soal Berikutnya ➡️</button>
+          </div>
+        </div>
+
+        <div id="quizResultPane" style="display: none; text-align: center; padding: 20px;">
+          <h3>🎉 Hasil Evaluasi Belajar</h3>
+          <div style="font-size: 3rem; font-weight: 800; color: var(--primary); margin: 10px 0;" id="finalScoreText">0</div>
+          <div id="achievementBadge" style="display: inline-block; padding: 8px 20px; border-radius: 99px; font-weight: 700; margin-bottom: 14px;"></div>
+          <p id="quizSummaryDetail" style="margin-bottom: 18px;"></p>
+          <button class="btn btn-success" id="btnKirimKuis" onclick="kirimNilaiKeSpreadsheet()">☁️ Kirim Nilai ke Google Spreadsheet Guru</button>
+          <button class="btn btn-outline" onclick="startQuiz()" style="margin-left: 8px;">🔄 Ulangi Kuis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. HALAMAN REFLEKSI PEMBELAJARAN -->
+    <section id="refleksi" class="section">
+      <div class="card">
+        <h2 class="card-title">🌱 Refleksi Akhir Pembelajaran</h2>
+        <p style="margin-bottom: 16px;">Tuliskan refleksi belajarmu hari ini. Jawabanmu akan tersimpan otomatis ke lembar rekap Ibu <strong>Yosi Permata Sari, S.Si., Gr.</strong></p>
+
+        <label><strong>1. Apa konsep baru yang telah kamu pahami hari ini?</strong></label>
+        <textarea id="ref1" rows="2" placeholder="Tuliskan konsep yang paling kamu kuasai..."></textarea>
+
+        <label><strong>2. Bagian mana dari pembelajaran hari ini yang paling menarik (Simulasi, Lab Virtual, atau Tantangan)? Mengapa?</strong></label>
+        <textarea id="ref2" rows="2" placeholder="Ceritakan pengalaman belajarmu..."></textarea>
+
+        <label><strong>3. Bagaimana penerapan induksi elektromagnetik yang paling sering kamu temui dalam kehidupan sehari-hari?</strong></label>
+        <textarea id="ref3" rows="2" placeholder="Berikan contoh nyata di sekitarmu..."></textarea>
+
+        <label><strong>4. Apa bagian materi atau perhitungan yang masih belum kamu pahami?</strong></label>
+        <textarea id="ref4" rows="2" placeholder="Tuliskan jika ada kesulitan agar dapat dibahas bersama guru..."></textarea>
+
+        <button class="btn btn-primary" style="width: 100%;" onclick="kirimSemuaRefleksi()">
+          📤 Kirim Seluruh Refleksi & Catatan Belajar ke Google Spreadsheet
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="toast">Notifikasi</div>
+
+  <?!= include('JavaScript'); ?>
+</body>
+</html>
